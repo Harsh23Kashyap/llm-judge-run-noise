@@ -1,5 +1,5 @@
 {
-  ".github/workflows/pages.yml": "3ead8f5b08c7230ccc89c87d30fdb9085b500b0b305f290866e036208daf3143",
+  ".github/workflows/pages.yml": "a1ef2b5ce5a3970501315a385e6f3d01cb9b18956565ea0214716930e870a597",
   ".gitignore": "8e3001c724403c3c107f6fff96d16009bbaae72e529c9b3eb1785ef171978e98",
   "AMENDMENT-1.md": "ef62eb6598a5c358fa1d20d3a43b7323be2254a0482b43ee53dfd12cafcf44ed",
   "BASELINE_FIDELITY.md": "7a8d86807bd5c57764443d9d6c3e4f45a6388360912240be21a5d7ca40141322",
@@ -123,5 +123,6 @@
   "website/src/style.css": "f9b96aa8a6d89c1497eb206ba3b398e6bd71c54047678b068ce711db5aa3989b",
   "website/tools/check_export.py": "5aeffe5e473419a28123ad08c99c9489df13ed3d00fc603282813050863a4d30",
   "website/tsconfig.json": "24d472718df07f65d8cbebe7ea2462276ec309992bf73570b922a7dbab8576d9",
-  "website/vite.config.ts": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb"
+  "website/vite.config.ts": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb",
+  ".gitattributes": "902ddf6c2ffe05ff1bc63fe2aed1d8eabda8040f440e5e0e4214fbd7ca70ab36"
 }
