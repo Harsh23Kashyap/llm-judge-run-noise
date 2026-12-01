@@ -1,0 +1,296 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "generated": "2026-12-01T13:33:54+05:30",
+ "inputs": {
+  "results/extension/run-1/extension-results.json": "20f987de9860c4faf0c8a0c0b88e195ca1a97e1dad15e760aed0c58bcf267213",
+  "private/src/MetricEval/supplementary_materials/data/MetricEval_SummEval.csv": "097638eb0bf5cc4184f95b35d26d22c0c7bffc46cdaab110d3a07733fb1a64ed",
+  "results/split.json": "b3689bb468593abf3b89a1955e3018a6164661875646d433891d5810753776fd",
+  "PROTOCOL.md": "cae582450484199620b56e8a97402139f7dceb506bdc35d6675bc7381627dcc8",
+  "results/freeze.json": "3210c72cdb0802710c9186871600e6da06d08374c87b9ac1a3cce8e85d9f1318",
+  "results/extension/receipt-run-1.json.gz": "934a7db4a3bd19e09dcb7c9ee55dca4c7a4edefe6554a8b58e942a9ae1698ff3",
+  "private/src/MetricEval/supplementary_materials/MetricEval_CaseStudy.Rmd": "8dddfadc8be89e2873408f7e7d0359c376978fe79049a50bad53390725d778eb",
+  "private/src/MetricEval/supplementary_materials/data/col_names.csv": "012cd6f4d91e0b243e5c29dd78bbf5bf4bd3fe633a76ff9c1103676c8ff6d519",
+  "results/power/power-check-phi.json": "e828b72f3cefce524a36a96defb7424963f8658399cc8fdb8517c016a5e69c14"
+ },
+ "sources_of_definitions": [
+  "PROTOCOL.md (Methods, Control, Primary endpoint, Secondary measures)",
+  "paper notebook MetricEval_CaseStudy.Rmd: normalize2, coeff.alpha, stability, column lists",
+  "col_names.csv for column names"
+ ],
+ "imports": [
+  "numpy",
+  "scipy.special",
+  "python standard library"
+ ],
+ "tolerance": {
+  "exact_recomputation": 1e-09,
+  "bootstrap": "5 x sqrt(2) Monte Carlo standard errors per entry",
+  "p_value": "1e-6 relative"
+ },
+ "not_recomputed_exactly": [
+  "bootstrap means and intervals: depend on the producer's draw order; recomputed with own draws and compared within Monte Carlo tolerance",
+  "injected-noise and injected-shift estimates: depend on the producer's draws; their intervals and p are recomputed from the reported estimates, and the controls are re-simulated with own draws"
+ ],
+ "convention_differences": [
+  "sr.theta: the results keep theta = var_sr / var_e untruncated, negative in 3 of 11 non-degenerate columns (BLANC, G-EVAL-3.5-REL, G-EVAL-4-FLU); this validator first truncated it at zero. PROTOCOL.md keeps negative estimates in the record and truncates where a ratio needs it; the share and its interval are truncated in both, so no share, interval or reading changes.",
+  "dstudy: the results never report fewer than 2 articles; 5 of 44 values reach .90 with 1 article by the D-study formula (stability rows of BLANC, G-EVAL-4-AVG and G-EVAL-4-COH). With a floor of 2 all 44 values reproduce.",
+  "BLEURT is spelled BLUERT in the paper's col_names.csv; R's read.csv turns '-' and '*' in CSV headers into '.', which the notebook column names rely on."
+ ],
+ "passed": true,
+ "checks": [
+  {
+   "name": "data hash",
+   "ok": true,
+   "detail": "CSV sha256 097638eb0bf5 equals PROTOCOL.md, split.json, freeze.json and the receipt"
+  },
+  {
+   "name": "seal intact",
+   "ok": true,
+   "detail": "12 of 12 sealed files match freeze.json"
+  },
+  {
+   "name": "receipt inputs are the sealed files",
+   "ok": true,
+   "detail": "4 of 4 receipt input hashes match the current files and freeze.json"
+  },
+  {
+   "name": "data rows and cells",
+   "ok": true,
+   "detail": "1700 rows, 1700 distinct system-article keys, 86 used columns, 0 empty or non-numeric cells"
+  },
+  {
+   "name": "split rule reproduces the development slice",
+   "ok": true,
+   "detail": "default_rng(20261201).choice(sorted ids, 30, replace=False) gives 30 ids; 30 of 30 split.json development ids match"
+  },
+  {
+   "name": "split partitions the articles",
+   "ok": true,
+   "detail": "30 development + 70 evaluation of 100 articles, 0 shared; 17 systems; 1700 of 1700 system-article cells present"
+  },
+  {
+   "name": "columns match the paper's notebook",
+   "ok": true,
+   "detail": "43 notebook columns plus 2 AVG columns = 45; results list 45; D-study reported for 8 of 8 G-Eval columns"
+  },
+  {
+   "name": "results section cohort reproduces from the data",
+   "ok": true,
+   "detail": "every value in the section matches within 1e-09 absolute; integers, labels and flags exactly"
+  },
+  {
+   "name": "results section per_metric reproduces from the data",
+   "ok": true,
+   "detail": "every value in the section matches within 1e-09 absolute; integers, labels and flags exactly"
+  },
+  {
+   "name": "results section primary reproduces from the data",
+   "ok": true,
+   "detail": "every value in the section matches within 1e-09 absolute; integers, labels and flags exactly"
+  },
+  {
+   "name": "results section secondary_phi_readings reproduces from the data",
+   "ok": true,
+   "detail": "every value in the section matches within 1e-09 absolute; integers, labels and flags exactly"
+  },
+  {
+   "name": "results section raw_score_phi reproduces from the data",
+   "ok": true,
+   "detail": "every value in the section matches within 1e-09 absolute; integers, labels and flags exactly"
+  },
+  {
+   "name": "results section controls reproduces from the data",
+   "ok": true,
+   "detail": "every value in the section matches within 1e-09 absolute; integers, labels and flags exactly"
+  },
+  {
+   "name": "every value in the results file is checked",
+   "ok": true,
+   "detail": "2250 values compared exactly or within 1e-09 (largest difference 1.1e-14); bootstrap, injected controls, versions and the rule text are checked below"
+  },
+  {
+   "name": "degenerate columns",
+   "ok": true,
+   "detail": "34 of 45 columns have identical normalized runs (31 with identical raw runs, plus ['BertScore_f1', 'BertScore_p', 'BertScore_r']); results flag 34"
+  },
+  {
+   "name": "negative control recomputed",
+   "ok": true,
+   "detail": "31 of 35 automatic columns have identical raw runs on the cohort; largest MS_e / MS_si 1.2e-30, threshold 1e-20"
+  },
+  {
+   "name": "injected-noise control",
+   "ok": true,
+   "detail": "reported 99.9% interval follows from the reported estimate 0.5064 through the F(1104, 1104) pivot (largest difference 1.1e-16) and contains .5; independent re-simulation (own draws, seed 20261205): estimate 0.5320, interval 0.4583 to 0.6129, contains .5: True"
+  },
+  {
+   "name": "injected-shift control",
+   "ok": true,
+   "detail": "reported 99.9% interval and p follow from the reported estimate 0.9115 through the F(16, 1104) pivot (interval difference 1.1e-16, p relative difference 5.9e-14); contains .9 with p 6.3e-19; independent re-simulation: estimate 0.8794, interval 0.6561 to 0.9745, p 4.2e-13, passes: True"
+  },
+  {
+   "name": "identity: stability minus alpha",
+   "ok": true,
+   "detail": "for the 9 G-Eval and BLANC columns, with untruncated components, var_s + var_sr + (var_si + var_e) / 70 equals the mean over runs of the variance of one run's 17 system means and var_s + var_si / 70 equals their covariance between runs (largest difference 5.6e-17), so implied stability minus alpha at 70 articles equals (var_si / 70 minus var_sr) / that variance; with the observed Pearson stability and the mean of the two run alphas it holds to 0.003, the gap coming from the geometric against arithmetic mean of the two run variances"
+  },
+  {
+   "name": "two-run shortcut used by the bootstrap equals the full ANOVA",
+   "ok": true,
+   "detail": "largest difference 0"
+  },
+  {
+   "name": "article bootstrap agrees within Monte Carlo tolerance",
+   "ok": true,
+   "detail": "13 entries; own resampling of articles (2000 draws, seed 20261204, articles shared across columns in each draw, no renormalization); largest interval-end difference 0.0000, each within 5 x sqrt(2) Monte Carlo standard errors; readings of the 9 phi intervals agree: True"
+  },
+  {
+   "name": "library versions",
+   "ok": true,
+   "detail": "results {'numpy': '2.5.5', 'python': '3.13.14', 'scipy': '1.18.1'}; uv.lock pins {'numpy': '2.5.5', 'scipy': '1.18.1'}; validator environment {'python': '3.13.14', 'numpy': '2.5.5', 'scipy': '1.18.1'}"
+  },
+  {
+   "name": "development estimate stated in PROTOCOL.md",
+   "ok": true,
+   "detail": "phi on the 30 development articles 0.841750 (0.754431 to 0.931616), PROTOCOL.md states ('.842', '.754', '.932'); power-check-phi.json dev_phi 0.841750"
+  },
+  {
+   "name": "row order does not matter",
+   "ok": true,
+   "detail": "with the data rows in reverse order, 16 of 16 content checks pass"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: G-EVAL-3.5-CON run-2 scores shifted by one article within each system (data)",
+   "rejected": true,
+   "failed_checks": [
+    "results section per_metric reproduces from the data",
+    "results section primary reproduces from the data",
+    "results section raw_score_phi reproduces from the data",
+    "article bootstrap agrees within Monte Carlo tolerance"
+   ]
+  },
+  {
+   "name": "reorder: primary interval endpoints swapped (results)",
+   "rejected": true,
+   "failed_checks": [
+    "results section primary reproduces from the data"
+   ]
+  },
+  {
+   "name": "score change: one G-EVAL-3.5-CON run-1 score in the cohort raised by .05 (data)",
+   "rejected": true,
+   "failed_checks": [
+    "results section per_metric reproduces from the data",
+    "results section primary reproduces from the data",
+    "results section raw_score_phi reproduces from the data"
+   ]
+  },
+  {
+   "name": "score change: primary phi raised by .001 (results)",
+   "rejected": true,
+   "failed_checks": [
+    "results section primary reproduces from the data"
+   ]
+  },
+  {
+   "name": "membership change: one development and one evaluation article swapped (split)",
+   "rejected": true,
+   "failed_checks": [
+    "split rule reproduces the development slice",
+    "results section per_metric reproduces from the data",
+    "results section primary reproduces from the data",
+    "results section raw_score_phi reproduces from the data",
+    "article bootstrap agrees within Monte Carlo tolerance"
+   ]
+  },
+  {
+   "name": "membership change: the 100 rows of system M9 removed (data)",
+   "rejected": true,
+   "failed_checks": [
+    "split partitions the articles",
+    "results section cohort reproduces from the data",
+    "results section per_metric reproduces from the data",
+    "results section primary reproduces from the data",
+    "results section secondary_phi_readings reproduces from the data",
+    "results section raw_score_phi reproduces from the data",
+    "injected-noise control",
+    "injected-shift control",
+    "article bootstrap agrees within Monte Carlo tolerance"
+   ]
+  },
+  {
+   "name": "label flip: run-2 G-EVAL-3.5-CON scores of systems M0 and M1 exchanged (data)",
+   "rejected": true,
+   "failed_checks": [
+    "results section per_metric reproduces from the data",
+    "results section primary reproduces from the data",
+    "results section raw_score_phi reproduces from the data",
+    "article bootstrap agrees within Monte Carlo tolerance"
+   ]
+  },
+  {
+   "name": "label flip: primary reading changed from supported to inconclusive (results)",
+   "rejected": true,
+   "failed_checks": [
+    "results section primary reproduces from the data"
+   ]
+  }
+ ],
+ "recomputed": {
+  "conventions": {
+   "dstudy_values_raised_to_2_articles": 5,
+   "columns_with_negative_theta": [
+    "BLANC",
+    "G-EVAL-3.5-REL",
+    "G-EVAL-4-FLU"
+   ]
+  },
+  "bootstrap_primary_ci95": [
+   0.776510498105787,
+   0.8991326512780302
+  ],
+  "primary_endpoint": 0.8404670585323724,
+  "primary_ci95": [
+   0.7835526034252956,
+   0.8984621774466163
+  ],
+  "primary_reading": "supported",
+  "systems": 17,
+  "evaluation_articles": 70,
+  "development_articles": 30,
+  "scores_per_column": 2380,
+  "columns": 45,
+  "identical_raw_run_columns": 31,
+  "degenerate_columns": 34,
+  "secondary_readings": {
+   "G-EVAL-3.5-COH": "tie",
+   "G-EVAL-3.5-CON": "supported",
+   "G-EVAL-3.5-FLU": "tie",
+   "G-EVAL-3.5-REL": "tie",
+   "G-EVAL-4-COH": "contradicted",
+   "G-EVAL-4-CON": "contradicted",
+   "G-EVAL-4-FLU": "contradicted",
+   "G-EVAL-4-REL": "contradicted",
+   "BLANC": "contradicted"
+  },
+  "injected_noise_resimulated": {
+   "estimate": 0.5320328669127883,
+   "ci999": [
+    0.458270026722615,
+    0.6129482284587672
+   ],
+   "pass": true
+  },
+  "injected_shift_resimulated": {
+   "estimate": 0.8794127808206669,
+   "ci999": [
+    0.6561218324965171,
+    0.9745049186635497
+   ],
+   "p": 4.2100086143056257e-13,
+   "pass": true
+  }
+ }
+}

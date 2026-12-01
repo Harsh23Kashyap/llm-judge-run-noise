@@ -1,0 +1,11 @@
+# Structural numbers the page shows that are not measurements.
+# Publication year of the paper (masthead, footer, title).
+2023
+# Ends of the 0 to 1 share axis on every split rule.
+0
+1
+# Walk-through step counter (step 1 of 4 and so on); 2 and 4 are also claim values.
+3
+# License versions: SIL Open Font License 1.1 and CC BY 4.0.
+1.1
+4.0

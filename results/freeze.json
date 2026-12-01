@@ -1,0 +1,18 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T13:00:51+0530",
+ "files": {
+  "PROTOCOL.md": "cae582450484199620b56e8a97402139f7dceb506bdc35d6675bc7381627dcc8",
+  "environment/pyproject.toml": "837afd6ab4c35fd51513df5cebea7246ad9af0b51ae3d92cbca10e1a038689c8",
+  "environment/uv.lock": "be388753dd68d1cf5e9ab4d8c8846e12dc446fd1af7804cb20b82fbbed23504d",
+  "private/src/MetricEval/supplementary_materials/data/MetricEval_SummEval.csv": "097638eb0bf5cc4184f95b35d26d22c0c7bffc46cdaab110d3a07733fb1a64ed",
+  "results/split.json": "b3689bb468593abf3b89a1955e3018a6164661875646d433891d5810753776fd",
+  "scripts/common.py": "6ec55ea50e993be4abbe2371b58db1d286cc78f16a392f000833fa3230b844be",
+  "scripts/receipt_run.py": "1e2b355a18582f3d5422be30b915c12137a22eae0c37f87fc8723e07867851cf",
+  "scripts/run_extension.py": "a0f86ba3bfe697e0b0545934661bf4a2a8ab3b0118099634766f9acd612643c3",
+  "src/reliability.py": "c9d14e1d061d6465e5c019fcaec7a6136f8209fa41bb181586f214911c004e19",
+  "tests/conftest.py": "29eb5bcbd32f7a9e97c7970d1e6336c1f97f8925505be24281f934fcafb44580",
+  "tests/test_reliability.py": "81f177749e49b3aabdb784d01604d2194cbbcbcdb87562acd34b42009a176b64",
+  "tests/test_runner_guards.py": "e19ed473bbfbe694f73faa58e379ef61a40005f0bd7d8445c8b2c1e107925a01"
+ }
+}

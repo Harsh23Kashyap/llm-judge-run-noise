@@ -1,0 +1,22 @@
+phi 0.30: P(sup) 0.000 P(con) 1.000 P(tie) 0.000 CI at truth [0.271, 0.331]
+phi 0.40: P(sup) 0.000 P(con) 0.025 P(tie) 0.025 CI at truth [0.364, 0.439]
+phi 0.45: P(sup) 0.000 P(con) 0.000 P(tie) 0.700 CI at truth [0.410, 0.492]
+phi 0.50: P(sup) 0.000 P(con) 0.000 P(tie) 0.984 CI at truth [0.457, 0.546]
+phi 0.55: P(sup) 0.000 P(con) 0.000 P(tie) 0.527 CI at truth [0.504, 0.598]
+phi 0.60: P(sup) 0.025 P(con) 0.000 P(tie) 0.025 CI at truth [0.552, 0.651]
+phi 0.65: P(sup) 0.489 P(con) 0.000 P(tie) 0.000 CI at truth [0.599, 0.703]
+phi 0.70: P(sup) 0.966 P(con) 0.000 P(tie) 0.000 CI at truth [0.647, 0.755]
+phi 0.75: P(sup) 1.000 P(con) 0.000 P(tie) 0.000 CI at truth [0.696, 0.806]
+phi 0.80: P(sup) 1.000 P(con) 0.000 P(tie) 0.000 CI at truth [0.744, 0.857]
+phi 0.84: P(sup) 1.000 P(con) 0.000 P(tie) 0.000 CI at truth [0.783, 0.898]
+phi 0.90: P(sup) 1.000 P(con) 0.000 P(tie) 0.000 CI at truth [0.842, 0.959]
+G-EVAL-3.5-COH: dev phi 0.614 -> P(sup) 0.081 P(con) 0.000 P(tie) 0.006
+G-EVAL-3.5-CON: dev phi 0.842 -> P(sup) 1.000 P(con) 0.000 P(tie) 0.000
+G-EVAL-3.5-FLU: dev phi 0.606 -> P(sup) 0.044 P(con) 0.000 P(tie) 0.013
+G-EVAL-3.5-REL: dev phi 0.546 -> P(sup) 0.000 P(con) 0.000 P(tie) 0.599
+G-EVAL-4-COH: dev phi 0.247 -> P(sup) 0.000 P(con) 1.000 P(tie) 0.000
+G-EVAL-4-CON: dev phi 0.292 -> P(sup) 0.000 P(con) 1.000 P(tie) 0.000
+G-EVAL-4-FLU: dev phi 0.416 -> P(sup) 0.000 P(con) 0.003 P(tie) 0.129
+G-EVAL-4-REL: dev phi 0.285 -> P(sup) 0.000 P(con) 1.000 P(tie) 0.000
+BLANC: dev phi 0.089 -> P(sup) 0.000 P(con) 1.000 P(tie) 0.000
+receipt results/power/receipt-power-check-phi.json.gz: exit 0, 2.982 s

@@ -1,0 +1,22 @@
+true share -> P(H1 shown), P(tie shown), P(F sig):
+  0.00: 0.000 0.055 0.050
+  0.10: 0.000 0.038 0.081
+  0.20: 0.000 0.025 0.130
+  0.30: 0.002 0.015 0.208
+  0.40: 0.007 0.008 0.324
+  0.50: 0.025 0.003 0.485
+  0.60: 0.090 0.001 0.680
+  0.70: 0.284 0.000 0.864
+  0.80: 0.673 0.000 0.974
+  0.90: 0.977 0.000 0.999
+  0.95: 1.000 0.000 1.000
+G-EVAL-3.5-COH: dev F 1.13 p 0.33 share100 0.30 CI [0.00, 0.84]; H0 level at cohort 0.056
+G-EVAL-3.5-CON: dev F 0.75 p 0.75 share100 0.00 CI [0.00, 0.71]; H0 level at cohort 0.058
+G-EVAL-3.5-FLU: dev F 0.58 p 0.9 share100 0.00 CI [0.00, 0.54]; H0 level at cohort 0.058
+G-EVAL-3.5-REL: dev F 0.68 p 0.81 share100 0.00 CI [0.00, 0.66]; H0 level at cohort 0.053
+G-EVAL-4-COH: dev F 1.36 p 0.16 share100 0.54 CI [0.00, 0.88]; H0 level at cohort 0.057
+G-EVAL-4-CON: dev F 0.85 p 0.63 share100 0.00 CI [0.00, 0.76]; H0 level at cohort 0.070
+G-EVAL-4-FLU: dev F 0.73 p 0.77 share100 0.00 CI [0.00, 0.70]; H0 level at cohort 0.073
+G-EVAL-4-REL: dev F 1.74 p 0.037 share100 0.71 CI [0.00, 0.91]; H0 level at cohort 0.057
+automatic columns with identical runs on dev: 0 of 35
+receipt results/power/receipt-power-check.json.gz: exit 0, 20.865 s

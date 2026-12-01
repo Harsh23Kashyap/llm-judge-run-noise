@@ -1,0 +1,6 @@
+METEOR: stability 1.000, alpha30 0.885, alpha100 0.962
+ROUGE-1: stability 1.000, alpha30 0.863, alpha100 0.955
+ROUGE-4: stability 1.000, alpha30 0.719, alpha100 0.895
+G-EVAL-3.5-CON: stability 0.772, alpha30 0.664, alpha100 0.868
+G-EVAL-4-AVG: stability 0.990, alpha30 0.933, alpha100 0.979
+receipt results/baseline/receipt-dev-baseline.json.gz: exit 0, 1.827 s

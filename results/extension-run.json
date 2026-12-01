@@ -1,0 +1,31 @@
+{
+ "ran": true,
+ "command": "cd ~/workspace/Personal/professor-research/toolkit && python3 -m prt heavy -- ../projects/study-011/environment/.venv/bin/python ../projects/study-011/scripts/receipt_run.py results/extension/receipt-run-1.json.gz private/src/MetricEval/supplementary_materials/data/MetricEval_SummEval.csv results/split.json src/reliability.py scripts/run_extension.py -- environment/.venv/bin/python scripts/run_extension.py run-1",
+ "started": "2026-12-01T13:07:29+0530",
+ "finished": "2026-12-01T13:10:15+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/run-1/extension-results.json",
+  "results/extension/run-1/progress.jsonl",
+  "results/extension/receipt-run-1.json.gz",
+  "results/extension/console-run-1.log",
+  "results/extension/extension-run.runner-run-1.json"
+ ],
+ "receipts": 1,
+ "run": "run-1",
+ "run_seconds": 15.293,
+ "note_times": "started and finished bracket the whole prt heavy call, including the wait for a free heavy-job slot; run_seconds is the receipt's time for the runner itself",
+ "seal_check_before_run": "PASS seal",
+ "receipt_input_hashes_match_seal": true,
+ "runner_record": "results/extension/extension-run.runner-run-1.json",
+ "primary": {
+  "metric": "G-EVAL-3.5-CON",
+  "phi": 0.8404670585323725,
+  "phi_ci": [
+   0.7835526034252956,
+   0.8984621774466163
+  ],
+  "reading": "supported"
+ },
+ "controls_pass": true
+}

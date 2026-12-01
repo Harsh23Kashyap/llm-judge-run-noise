@@ -1,0 +1,5 @@
+started 2026-12-01T13:07:29+0530
+primary G-EVAL-3.5-CON: phi 0.840 CI [0.784, 0.898] -> supported
+receipt results/extension/receipt-run-1.json.gz: exit 0, 15.293 s
+exit_code 0
+finished 2026-12-01T13:10:15+0530

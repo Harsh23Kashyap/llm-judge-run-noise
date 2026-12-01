@@ -1,0 +1,109 @@
+{
+ "paper": {
+  "title": "Evaluating Evaluation Metrics: A Framework for Analyzing NLG Evaluation Metrics using Measurement Theory",
+  "version": "EMNLP 2023 main, pages 10967-10982, DOI 10.18653/v1/2023.emnlp-main.676 (arXiv 2305.14889v2 downloaded for a page-count check, sha256 97995cd6af69fa698afacb7988b4e173a392fd04e9f3c9d54574bc12952b3eb6, 16 pages, then deleted to save disk; not compared line by line)",
+  "url": "https://aclanthology.org/2023.emnlp-main.676.pdf",
+  "pdf_sha256": "2bff0abf281819a16976aa38108a46df439aba451d90d932bfc84f73286e6bf6"
+ },
+ "pages_total": 16,
+ "pages_read": 16,
+ "figures_total": 8,
+ "figures_inspected": [
+  "Figure 1 (p1): framework diagram, measurement error split into reliability (stability, consistency) and validity (construct: divergent, convergent, factorial; concurrent)",
+  "Figure 2 (p7, viewed at 200 dpi): stability and consistency of 16 selected metrics",
+  "Figure 3 (p8): consistency of 8 G-Eval scores against number of test examples, 10 to 100",
+  "Figure 4 (p8): Kendall tau of 15 selected metrics with the four expert factor scores",
+  "Figure 5 (p14, viewed at 170 dpi): stability and consistency for all expert and metric scores",
+  "Figure 6 (p15): distribution of the 12 expert rating columns over scores 1 to 5",
+  "Figure 7 (p16): first two principal components of residuals after the 4-factor model",
+  "Figure 8 (p16): Kendall tau of all metric scores with the four expert factor scores (values read from the text layer)"
+ ],
+ "tables_total": 3,
+ "tables_inspected": [
+  "Table 1 (p9): expert MTMM table",
+  "Table 2 (p15): MTMM of expert factor scores, G-Eval-3.5 and G-Eval-4",
+  "Table 3 (p16): ordinal CFA loadings and thresholds"
+ ],
+ "code": {
+  "repo": "https://github.com/isle-dev/MetricEval",
+  "commit": "7d3cb2e7554954b126dd9934940f96beda5d6412",
+  "license": "none: no LICENSE file in the repository, empty license field on PyPI metric-eval 1.0.2; private use only",
+  "files_read": [
+   {
+    "path": "metric_eval/metric_eval/metric_eval.py",
+    "lines": 225
+   },
+   {
+    "path": "metric_eval/metric_eval/__init__.py",
+    "lines": 1
+   },
+   {
+    "path": "metric_eval/example.py",
+    "lines": 54
+   },
+   {
+    "path": "metric_eval/setup.py",
+    "lines": 36
+   },
+   {
+    "path": "metric_eval/requirements.txt",
+    "lines": 7
+   },
+   {
+    "path": "supplementary_materials/MetricEval_CaseStudy.Rmd",
+    "lines": 776
+   },
+   {
+    "path": "supplementary_materials/cmle_lin_fa.R",
+    "lines": 103
+   },
+   {
+    "path": "supplementary_materials/data/col_names.csv",
+    "lines": 55
+   },
+   {
+    "path": "README.md",
+    "lines": 122
+   }
+  ],
+  "commit_note": "shallow clone at this commit; the .git folder was removed after reading to save disk, so re-clone and check HEAD before relying on the files"
+ },
+ "excluded": [
+  {
+   "path": "supplementary_materials/data/MetricEval_SummEval.csv",
+   "reason": "data (1,700 rows, 249 columns); header, row count, 17 model ids and 100 item ids checked, values not read"
+  },
+  {
+   "path": "metric_eval/data/metric_scores_long.csv",
+   "reason": "data (1,700 rows, 57 columns); header and counts checked, values not read"
+  },
+  {
+   "path": "metric_eval/data/metric_scores_long_2nd_run.csv",
+   "reason": "data (1,700 rows, 57 columns); header and counts checked, values not read"
+  },
+  {
+   "path": "metric_eval/README.md",
+   "reason": "near copy of README.md; diff shows only an image path, one sentence and the supplementary-material section"
+  },
+  {
+   "path": "assets/MetricEvalFramework.jpg",
+   "reason": "image of Figure 1, inspected in the paper"
+  },
+  {
+   "path": "R packages called by the notebook (lavaan, psych, semTools, regsem, factoextra, caret, superheat, corrplot, xtable, tidyverse)",
+   "reason": "third-party libraries, not read; lavaan's ordinal CFA estimator is the one the results depend on"
+  }
+ ],
+ "open_questions": [
+  "Which run feeds Figures 2 and 5: the notebook computes consistency on the second-run scores (fa_df is built from the rerun columns) and stability as the correlation of model means across runs; the paper does not say which run the consistency values use.",
+  "Concurrent validity (Figures 4 and 8) correlates metrics with factor scores from an orthogonal 4-factor CFA in which all factor correlations are fixed at 0, while the correlated model puts Coherence and Relevance at .86. The paper text says only 'factor scores'. Does the choice change the conclusions?",
+  "Figure 3 averages alpha over up to 200 random item subsets per N with no seed in the R notebook, and it uses unnormalized second-run scores while Figure 2 uses normalized scores. How much do the curves move between reruns?",
+  "Alpha treats the 17 systems as examinees; the notebook itself notes 'desired sample size should be larger than 30. Here, 17 is not ideal.' No interval is reported for any stability, consistency or Kendall tau value.",
+  "Read from the plots, ROUGE-2, ROUGE-3 and ROUGE-4 consistency look about .01 higher in Figure 5 than in Figure 2 (ROUGE-4 near .895 against near .884), while ROUGE-1 looks the same. This may be plot-reading error; recompute.",
+  "The text gives METEOR consistency .966 and SD .38 (SEM about .07); Figure 2's METEOR point reads near .963. Recompute.",
+  "The text says SummaQA 'only reacts to Consistency', but Figure 4 gives SummaQA tau .44 with Fluency (against .69 with Consistency, .13 Coherence, .26 Relevance).",
+  "In the Python example, data.iloc[:, 3:] normalizes 11 of the 12 expert columns (Expert.1.COH is column 2 and is skipped), while the R notebook normalizes only the automatic metrics; the example's MTMM also uses Pearson where Table 1 reports Kendall tau. The Python package therefore does not reproduce Table 1 as shipped.",
+  "Section 4.3 says LLM-based metrics show stability 'some below the conventional threshold of .9'. Figure 5 shows one such value, G-EVAL-3.5-CON near .88; the G-Eval averages in Figure 2 are near .99 and 1.00.",
+  "The ordinal CFA (lavaan, WLSMV-type estimation for ordered indicators) has no counterpart in the Python package; R is not installed on this laptop."
+ ]
+}

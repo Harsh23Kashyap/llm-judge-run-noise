@@ -1,0 +1,10 @@
+{
+ "exit_code": 0,
+ "finished": "2026-12-01T13:10:15",
+ "outputs": [
+  "results/extension/run-1/extension-results.json",
+  "results/extension/run-1/progress.jsonl"
+ ],
+ "ran": true,
+ "run": "run-1"
+}

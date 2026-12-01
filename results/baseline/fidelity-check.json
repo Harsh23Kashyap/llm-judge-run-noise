@@ -1,0 +1,93 @@
+{
+ "T1": {
+  "pass": true,
+  "per_metric": {
+   "BLANC": {
+    "half_width": 0.0115,
+    "ours": 0.9835,
+    "pass": true,
+    "reported": 0.984
+   },
+   "BLEURT": {
+    "half_width": 0.0719,
+    "ours": 0.9223,
+    "pass": true,
+    "reported": 0.934
+   },
+   "CIDEr": {
+    "half_width": 0.0248,
+    "ours": 0.9662,
+    "pass": false,
+    "reported": 0.934
+   },
+   "METEOR": {
+    "half_width": 0.0272,
+    "ours": 0.9625,
+    "pass": true,
+    "reported": 0.966
+   },
+   "ROUGE-1": {
+    "half_width": 0.0358,
+    "ours": 0.9546,
+    "pass": true,
+    "reported": 0.958
+   },
+   "ROUGE-2": {
+    "half_width": 0.0494,
+    "ours": 0.9441,
+    "pass": true,
+    "reported": 0.937
+   },
+   "ROUGE-3": {
+    "half_width": 0.0597,
+    "ours": 0.9304,
+    "pass": true,
+    "reported": 0.91
+   },
+   "ROUGE-4": {
+    "half_width": 0.0979,
+    "ours": 0.8952,
+    "pass": true,
+    "reported": 0.884
+   },
+   "SUPERT": {
+    "half_width": 0.0089,
+    "ours": 0.9907,
+    "pass": true,
+    "reported": 0.991
+   }
+  }
+ },
+ "T2": {
+  "pass": true,
+  "rouge_alpha_100": [
+   0.9545765134665634,
+   0.9440662647124447,
+   0.9303770627529581,
+   0.8951930653634078
+  ]
+ },
+ "T3": {
+  "median": 1.0,
+  "min": 0.9953420649087547,
+  "min_metric": "BLANC",
+  "pass": true
+ },
+ "T4": {
+  "avg_3.5": 0.9629498673845039,
+  "avg_4": 0.9903064533050977,
+  "lowest": "G-EVAL-3.5-CON",
+  "lowest_value": 0.7718013194607749,
+  "pass": true
+ },
+ "T5": {
+  "mean_alpha_10": 0.32440464484994336,
+  "pass": true
+ },
+ "T6": {
+  "pass": true,
+  "sd": 0.3880561115022832,
+  "sem_100": 0.07519575705925684
+ },
+ "within_tolerance": true
+}

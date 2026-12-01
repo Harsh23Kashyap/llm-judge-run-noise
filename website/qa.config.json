@@ -1,0 +1,145 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "study-011-bench"
+ ],
+ "colorSchemes": [
+  "dark"
+ ],
+ "steps": [
+  {
+   "name": "select GPT-4 coherence",
+   "actions": [
+    {
+     "click": "label[data-column='G-EVAL-4-COH']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#evidence-title",
+      "GPT-4, coherence"
+     ]
+    },
+    {
+     "text": [
+      "#compare-title",
+      "GPT-3.5, coherence"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "arrow key moves to the next column",
+   "actions": [
+    {
+     "focus": "input[value='G-EVAL-4-COH']"
+    },
+    {
+     "press": "ArrowDown"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#evidence-title",
+      "GPT-3.5, consistency"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare with GPT-4 fluency",
+   "actions": [
+    {
+     "select": [
+      "#compare",
+      "G-EVAL-4-FLU"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#compare-title",
+      "GPT-4, fluency"
+     ]
+    },
+    {
+     "text": [
+      "#difference",
+      "No difference interval"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "walk-through step three",
+   "actions": [
+    {
+     "click": "#step-3"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#evidence-title",
+      "GPT-3.5, fluency"
+     ]
+    },
+    {
+     "text": [
+      "#compare-title",
+      "GPT-4, fluency"
+     ]
+    },
+    {
+     "text": [
+      "#playstate",
+      "step 3 of 4"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open methods and limits",
+   "actions": [
+    {
+     "click": "#d-methods summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#d-methods p"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   },
+   {
+    "visible": "#step-1"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "Paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 5
+}
