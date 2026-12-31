@@ -157,7 +157,7 @@ figcaption { margin-top: 16px; font-size: 0.875rem; color: var(--muted); }
 .difference { margin: 0; padding: 12px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 .compare-row, .export-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .compare-row label { font-weight: 500; }
-.compare-row select { flex: 1 1 16rem; min-width: 0; max-width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--sheet); color: var(--text); }
+.compare-row select { flex: 1 1 16rem; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--sheet); color: var(--text); }
 .export-row p { flex: 1 1 16rem; margin: 0; font-size: 0.875rem; }
 
 .walk h3 { margin-top: 0; }

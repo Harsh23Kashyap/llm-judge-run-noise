@@ -188,9 +188,9 @@ function caseList(): string {
 }
 
 function walk(): string {
-  return `<div class="walk sheet" aria-labelledby="walk-title">
+  return `<section class="walk sheet" aria-labelledby="walk-title">
     <h3 id="walk-title">Walk through the four dimensions</h3>
-    <p class="muted">Each step puts GPT-3.5 beside GPT-4 on one dimension. Playback runs once through the four steps and pauses when the tab is hidden.</p>
+    <p class="muted">Compare GPT-3.5 and GPT-4 on one dimension at a time. Playback pauses when you leave the tab.</p>
     <div class="walk-controls">
       <button id="play" class="button" type="button">Play</button>
       <button id="pause" class="button" type="button">Pause</button>
@@ -200,7 +200,7 @@ function walk(): string {
       ${DIMENSION_ORDER.map((code, i) => `<li><button id="step-${i + 1}" class="step" type="button" data-step="${i}">${cap(data.cases.find((c) => c.dimension_code === code)!.dimension)}</button></li>`).join("")}
     </ol>
     <p id="playstate" class="playstate" aria-live="polite">Not started</p>
-  </div>`;
+  </section>`;
 }
 
 function bench(): string {

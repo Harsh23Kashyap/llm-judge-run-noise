@@ -75,9 +75,9 @@
   </section>`}function Y(){return f.map(e=>{const t=r.cases.filter(s=>s.dimension_code===e),a=t[0].dimension;return`<div class="case-group" role="group" aria-labelledby="grp-${e}">
       <p id="grp-${e}" class="group-label">${g(a)}</p>
       ${t.map(s=>`<label class="case" data-column="${s.column}"><input type="radio" name="case" value="${s.column}"><span class="case-judge">${o(s.judge)}</span><span class="case-share">${s.phi}</span></label>`).join("")}
-    </div>`}).join("")}function W(){return`<div class="walk sheet" aria-labelledby="walk-title">
+    </div>`}).join("")}function W(){return`<section class="walk sheet" aria-labelledby="walk-title">
     <h3 id="walk-title">Walk through the four dimensions</h3>
-    <p class="muted">Each step puts GPT-3.5 beside GPT-4 on one dimension. Playback runs once through the four steps and pauses when the tab is hidden.</p>
+    <p class="muted">Compare GPT-3.5 and GPT-4 on one dimension at a time. Playback pauses when you leave the tab.</p>
     <div class="walk-controls">
       <button id="play" class="button" type="button">Play</button>
       <button id="pause" class="button" type="button">Pause</button>
@@ -87,7 +87,7 @@
       ${f.map((e,t)=>`<li><button id="step-${t+1}" class="step" type="button" data-step="${t}">${g(r.cases.find(a=>a.dimension_code===e).dimension)}</button></li>`).join("")}
     </ol>
     <p id="playstate" class="playstate" aria-live="polite">Not started</p>
-  </div>`}function K(){return`<section id="bench" class="section" aria-labelledby="bench-title">
+  </section>`}function K(){return`<section id="bench" class="section" aria-labelledby="bench-title">
     <h2 id="bench-title">Judge bench: the eight G-Eval columns on ${l("C1","70")} held-out articles</h2>
     <p class="lede">Pick a judge column, read its evidence, compare it with a second column, then export the comparison. The bundled checker, website/tools/check_export.py, accepts an export only when every value, claim id and the data hash match this page's data.</p>
     <div class="bench">
