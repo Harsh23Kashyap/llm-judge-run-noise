@@ -213,7 +213,7 @@ function bench(): string {
         ${caseList()}
       </fieldset>
       <div class="bench-main">
-        <p id="bench-status" class="sr-only" aria-live="polite"></p>
+        <p id="bench-status" class="sr-only" role="status" aria-atomic="true"></p>
         <div class="compare-row">
           <label for="compare">Compare with</label>
           <select id="compare"></select>
@@ -257,17 +257,21 @@ function differenceBlock(a: JudgeCase, b: JudgeCase): string {
   return `<p class="difference"><span class="label">GPT-3.5 minus GPT-4, ${esc(d.dimension)}</span> ${d.mean}, article bootstrap 95% interval ${d.lo} to ${d.hi} (mean over resamples, claim ${d.claim})</p>`;
 }
 
-function renderBench(): void {
+function renderBench(announce = false): void {
   const a = caseOf(selected), b = caseOf(compared);
   document.querySelectorAll<HTMLInputElement>("input[name=case]").forEach((r) => { r.checked = r.value === selected; });
   document.querySelectorAll<HTMLElement>(".case").forEach((l) => l.classList.toggle("is-selected", l.dataset.column === selected));
   const select = document.querySelector<HTMLSelectElement>("#compare")!;
-  select.innerHTML = data.cases.filter((c) => c.column !== selected)
-    .map((c) => `<option value="${c.column}"${c.column === compared ? " selected" : ""}>${esc(c.judge)}, ${esc(c.dimension)} (${c.phi})</option>`).join("");
+  if (select.dataset.selectedColumn !== selected) {
+    select.replaceChildren(...data.cases.filter((c) => c.column !== selected)
+      .map((c) => new Option(`${c.judge}, ${c.dimension} (${c.phi})`, c.column)));
+    select.dataset.selectedColumn = selected;
+  }
+  select.value = compared;
   document.querySelector("#evidence")!.innerHTML = evidenceSheet(a, "evidence-title");
   document.querySelector("#comparison")!.innerHTML = evidenceSheet(b, "compare-title");
   document.querySelector("#difference")!.innerHTML = differenceBlock(a, b);
-  document.querySelector("#bench-status")!.textContent = `Showing ${a.judge}, ${a.dimension} compared with ${b.judge}, ${b.dimension}`;
+  document.querySelector("#bench-status")!.textContent = announce ? `${a.judge}, ${a.dimension}: ${a.phi} run-noise share. Compared with ${b.judge}, ${b.dimension}: ${b.phi}.` : "";
   document.querySelectorAll<HTMLButtonElement>(".step").forEach((s) => {
     const code = DIMENSION_ORDER[Number(s.dataset.step)];
     const on = a.dimension_code === code && b.dimension_code === code && a.judge === "GPT-3.5" && b.judge === "GPT-4";
@@ -275,11 +279,11 @@ function renderBench(): void {
   });
 }
 
-function choose(column: string, other?: string): void {
+function choose(column: string, other?: string, announce = true): void {
   selected = column;
   const valid = other && other !== column && data.cases.some((c) => c.column === other);
   compared = valid ? other! : partnerOf(caseOf(column));
-  renderBench();
+  renderBench(announce);
   writePrefs(PREF_KEY, { selected, compared });
 }
 
@@ -297,7 +301,7 @@ function setupPlayback(): void {
   playback = new Playback(DIMENSION_ORDER.length, 1800, (i) => {
     currentStep = i;
     const code = DIMENSION_ORDER[i];
-    choose(`G-EVAL-3.5-${code}`, `G-EVAL-4-${code}`);
+    choose(`G-EVAL-3.5-${code}`, `G-EVAL-4-${code}`, false);
   }, (s) => {
     const text = s === "playing" ? `Playing, ${stepLabel(currentStep)}` : s === "paused" ? `Paused at ${stepLabel(currentStep)}` : `Done, ${stepLabel(currentStep)}`;
     playstate.textContent = cap(text);
