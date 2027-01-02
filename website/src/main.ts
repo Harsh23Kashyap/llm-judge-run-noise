@@ -111,12 +111,16 @@ function hero(): string {
   return `<section class="hero" aria-labelledby="question">
     <div class="hero-text">
       <h1 id="question">How much of an LLM judge's article-level error is run-to-run noise?</h1>
-      <h2 class="hero-setting">G-Eval consistency scores from both judges on ${v("C1", "70")} <span class="nowrap">held-out</span> articles, ${v("C1", "17")} systems and ${v("C1", "2")} released runs</h2>
-      <p class="finding">${esc(claim("C1").text)}</p>
-      <p>${esc(claim("C2").text)}</p>
-      <p class="control"><span class="label">Control judge</span> ${esc(claim("C8").text)}</p>
-      <p class="muted">The pipeline controls (identical-run columns, injected noise and an injected system shift) all passed before the reading was interpreted.</p>
-      <p class="actions"><a class="button primary" href="#bench">Open the judge bench</a></p>
+      <p class="finding">Run-to-run noise accounted for <strong>84.0%</strong> of the article-level error counted by coefficient alpha for GPT-3.5 consistency scores, versus <strong>24.4%</strong> for GPT-4 on the same 70 articles.</p>
+      <p class="actions"><a class="button primary" href="#bench">Compare the saved judge scores</a></p>
+      <details>
+        <summary>Study setup, intervals, and controls</summary>
+        <p>Both judges scored summaries from 17 systems in two released runs. Prompts and decoding settings may differ between models.</p>
+        <p>${esc(claim("C1").text)}</p>
+        <p>${esc(claim("C2").text)}</p>
+        <p>${esc(claim("C8").text)}</p>
+        <p>The checks with identical runs, injected noise, and an injected system shift all passed.</p>
+      </details>
     </div>
     <figure class="sheet hero-figure" aria-labelledby="hero-caption">
       ${ruleBlock(primary)}
@@ -204,7 +208,7 @@ function walk(): string {
 }
 
 function bench(): string {
-  return `<section id="bench" class="section" aria-labelledby="bench-title">
+  return `<section id="bench" tabindex="-1" class="section" aria-labelledby="bench-title">
     <h2 id="bench-title">Judge bench: the eight G-Eval columns on ${v("C1", "70")} held-out articles</h2>
     <p class="lede">Pick a judge column, read its evidence, compare it with a second column, then export the comparison. The bundled checker, website/tools/check_export.py, accepts an export only when every value, claim id and the data hash match this page's data.</p>
     <div class="bench">
